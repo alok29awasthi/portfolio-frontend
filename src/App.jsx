@@ -306,21 +306,47 @@ export function Projects() {
         <SectionHeading index="03" title="Projects" kicker="Things I've built outside work." />
         <div className="projects">
           {projects.map((p) => (
-            <article className="card project" key={p.name}>
-              <h3>{p.name}</h3>
-              <p>{p.description}</p>
-              <ul className="tags" aria-label="Technologies">
-                {p.tags.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-              <div className="project__links">
-                {p.links.map((l) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener">
-                    <FiGithub aria-hidden="true" /> {l.label} <FiArrowUpRight aria-hidden="true" />
-                  </a>
-                ))}
+            <article className={`card project ${p.featured ? 'project--featured' : ''}`} key={p.name}>
+              {p.featured && <p className="project__badge">Featured</p>}
+              <div className="project__body">
+                <h3>{p.name}</h3>
+                <p>{p.description}</p>
+                {p.points && (
+                  <ul className="project__points">
+                    {p.points.map((pt) => (
+                      <li key={pt.slice(0, 30)}>{pt}</li>
+                    ))}
+                  </ul>
+                )}
+                {p.highlights && (
+                  <dl className="project__stats">
+                    {p.highlights.map((h) => (
+                      <div key={h.label}>
+                        <dt>{h.value}</dt>
+                        <dd>{h.label}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                <ul className="tags" aria-label="Technologies">
+                  {p.tags.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+                <div className="project__links">
+                  {p.links.map((l) => (
+                    <a key={l.href} href={l.href} target="_blank" rel="noreferrer noopener">
+                      <FiGithub aria-hidden="true" /> {l.label} <FiArrowUpRight aria-hidden="true" />
+                    </a>
+                  ))}
+                  {p.note && <span className="project__note">{p.note}</span>}
+                </div>
               </div>
+              {p.image && (
+                <figure className="project__media">
+                  <img src={p.image.src} alt={p.image.alt} loading="lazy" width="1280" height="860" />
+                </figure>
+              )}
             </article>
           ))}
         </div>

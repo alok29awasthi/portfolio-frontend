@@ -1048,3 +1048,113 @@ textarea {
     height: 18px;
   }
 }
+
+/* ---------- Featured projects ---------- */
+.project--featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  position: relative;
+}
+.project--featured:has(.project__media) {
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+}
+.project__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.project--featured h3 {
+  font-size: 24px;
+}
+.project__badge {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  margin: 0 !important;
+  font-family: var(--mono);
+  font-size: 11px !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent) !important;
+  flex: none !important;
+}
+.project__points {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+.project__points li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+.project__points li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.65em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.project__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.project__stats dt {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.project__stats dd {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.project__note {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+.project__media {
+  margin: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.45);
+}
+.project__media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@media (max-width: 960px) {
+  .project--featured:has(.project__media) {
+    grid-template-columns: 1fr;
+  }
+  .project__media {
+    order: -1;
+  }
+}
+@media (max-width: 560px) {
+  .project__stats {
+    grid-template-columns: 1fr;
+  }
+  .project__badge {
+    position: static;
+    margin-bottom: 8px !important;
+  }
+}

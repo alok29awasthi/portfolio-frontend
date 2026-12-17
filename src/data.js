@@ -69,6 +69,40 @@ export const experience = [
 
 export const projects = [
   {
+    name: 'Incident Triage Agent',
+    featured: true,
+    description:
+      'An AI on-call agent. Give it an alert ("checkout p99 latency 8s, 5xx 14%") and it investigates by calling read-only diagnostic tools — log search, SQL on a database snapshot, recent commits and health checks — choosing each next step from what the last one returned, then submits a structured root-cause report.',
+    points: [
+      'Every log line it cites is checked against the real logs; invented evidence is dropped and the result falls back to "escalate to a human".',
+      'Guardrails in code, not just prompts: a hard cap on tool calls, SQL limited to SELECT and run as a read-only database user, a fixed list of root-cause categories.',
+      'Provider-agnostic: runs on a local Ollama model by default, or Gemini, by configuration only.',
+    ],
+    highlights: [
+      { value: '16/20', label: 'root-cause accuracy on simulated incidents' },
+      { value: '86%', label: 'citation precision' },
+      { value: '2.5', label: 'tool calls per investigation' },
+    ],
+    tags: ['Java 21', 'Spring Boot', 'LLM tool calling', 'Agent evals', 'Ollama / Gemini', 'H2'],
+    note: 'Code available on request',
+    links: [],
+  },
+  {
+    name: 'Stockville',
+    featured: true,
+    image: { src: '/projects/stockville-trade.jpg', alt: 'Stockville trading screen with an option chain and live one-minute candles' },
+    description:
+      'A trading game that replays real recorded index-options days minute by minute. Trade options and futures with virtual money, real lot sizes, exchange charges, margin and a 15:20 square-off, then replay any trade in a what-if lab with a different stop, target or entry.',
+    points: [
+      'One Kotlin Multiplatform codebase with Compose UI for both Mac and Android.',
+      'Price engine that never shows the future, with tests for charges, margin, orders and square-off, plus automated screenshots of every screen.',
+      'Fed by my own daily market-data recorder (Python), with blind challenges, daily calls, XP, badges and 3D animal trader characters built in Blender.',
+    ],
+    tags: ['Kotlin Multiplatform', 'Compose', 'Android', 'Python', 'Market data', 'Game design'],
+    note: 'Private repo · practice game with virtual money · happy to demo',
+    links: [],
+  },
+  {
     name: 'AI Repository Explainer',
     description:
       'Paste any public GitHub repo and get a structured explanation of what it does, its architecture and tech stack, even when the README is missing. Infers intent from the repository structure and file paths, then returns JSON plus a Markdown write-up.',
