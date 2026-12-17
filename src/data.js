@@ -84,8 +84,7 @@ export const projects = [
       { value: '2.5', label: 'tool calls per investigation' },
     ],
     tags: ['Java 21', 'Spring Boot', 'LLM tool calling', 'Agent evals', 'Ollama / Gemini', 'H2'],
-    note: 'Code available on request',
-    links: [],
+    links: [{ label: 'GitHub', href: 'https://github.com/alok29awasthi/incident-triage-agent' }],
   },
   {
     name: 'Stockville',
